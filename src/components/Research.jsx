@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FileText } from 'lucide-react'
-import { research, marketai } from '../data/content'
+import { research } from '../data/content'
 import { Section, Reveal, TextLink } from './ui'
 
 const METRICS = {
@@ -146,9 +146,10 @@ export default function Research() {
     <div className="bg-paper-2 border-y border-rule">
       <Section
         id="research"
-        num="03"
+        num="07"
         label="Research"
-        title={<>Can a campaign’s conversion be predicted <span className="italic">before it launches?</span></>}
+        title={<>Research &amp; technical <span className="italic">publications.</span></>}
+        intro="Independent research that grew out of my MarketAI project: can a campaign’s conversion be predicted before it launches — and explained?"
       >
         {/* paper header */}
         <Reveal className="grid gap-8 md:grid-cols-12 mb-16">
@@ -170,9 +171,13 @@ export default function Research() {
                 <p className="text-ink-2 leading-relaxed">{research.question}</p>
               </div>
             </div>
+            <div className="mt-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3 mb-2">Abstract</div>
+              <p className="text-ink-2 leading-relaxed">{research.summary}</p>
+            </div>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-              <TextLink href={marketai.paper}>Paper on GitHub</TextLink>
-              <TextLink href={marketai.notebook}>Analysis notebook</TextLink>
+              <TextLink href={research.paper}>Paper on GitHub</TextLink>
+              <TextLink href={research.notebook}>Analysis notebook</TextLink>
             </div>
           </div>
         </Reveal>
@@ -223,6 +228,18 @@ export default function Research() {
             </Reveal>
           ))}
         </div>
+
+        {/* contributions */}
+        <Reveal className="grid gap-6 md:grid-cols-12 items-start mb-14">
+          <div className="md:col-span-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3 pt-1">Research contribution</div>
+          <ol className="md:col-span-9 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            {research.contributions.map((c, i) => (
+              <li key={c} className="flex gap-3 text-sm text-ink leading-relaxed">
+                <span className="font-mono text-xs text-accent pt-0.5">{String(i + 1).padStart(2, '0')}</span>{c}
+              </li>
+            ))}
+          </ol>
+        </Reveal>
 
         {/* limitations */}
         <Reveal className="grid gap-6 md:grid-cols-12 items-start">
