@@ -1,67 +1,199 @@
 // ─────────────────────────────────────────────────────────────
 // All website text lives in this file.
 // To update the portfolio, edit the values below — no design
-// code needs to change. Every fact here comes from the resume,
+// code needs to change. Every fact here comes from the résumé,
 // the MarketAI research paper, or the project repositories.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
   name: 'Aabha Chaudhari',
-  role: 'AI / ML Engineer — Class of 2027',
   location: 'Pune, Maharashtra',
   email: 'aabhachaudhari07@gmail.com',
   github: 'https://github.com/aabhachaudhari',
   linkedin: 'https://www.linkedin.com/in/aabha-chaudhari/',
   resume: './Aabha_Chaudhari_Resume.pdf',
-  headline: [
-    'I build LLM applications and machine-learning systems',
-    '— and test whether they actually work.',
-  ],
+  kicker: 'Computer Science Engineering · PCCOE Pune · Class of 2027',
+  headline: ['Aspiring AI engineer building', 'intelligent, explainable systems.'],
   intro:
-    'Computer Science Engineering student at Pimpri Chinchwad College of Engineering, Pune, focused on Agentic AI, LLM-powered applications and explainable machine learning. I have built semantic-search pipelines with FAISS, a multimodal chatbot on the Google Gemini API, and an independent research study on predicting marketing-campaign conversion before launch.',
-  targets: ['AI Engineering', 'Agentic AI', 'Machine Learning', 'Business Intelligence'],
+    'I’m a Computer Science Engineering student who builds with large language models, retrieval and machine learning — from a multimodal chatbot on the Gemini API and a FAISS-based knowledge-base search system to an independent research study on explainable campaign-conversion prediction.',
+  interests: ['Artificial Intelligence', 'Agentic AI', 'Machine Learning', 'LLM-powered applications', 'Data Analytics & BI'],
+  glance: [
+    { k: 'Studying', v: 'B.Tech CSE, PCCOE Pune · 2023–2027' },
+    { k: 'Building', v: 'LLM apps, semantic search, ML models, BI dashboards' },
+    { k: 'Research', v: 'Independent paper on explainable conversion prediction', href: '#research' },
+    { k: 'Open to', v: 'Entry-level roles & internships in AI, ML and BI' },
+  ],
 }
 
-export const about = [
-  'I study Computer Science and Engineering at PCCOE, Pune, and graduate in 2027. Most of my work sits where language models, retrieval and classical machine learning meet: getting the right information to a model, and checking whether its output can be trusted.',
-  'That second part is what I care about most. In MarketAI, my independent research project, the most useful result was not a model score but an honest account of how much a model can know before a campaign launches, why it predicts what it does, and where its estimates should not be relied on.',
-  'I like problems with a real user at the end — a marketer choosing a budget, someone searching a growing set of documents — and I document limitations alongside results.',
+export const about = {
+  paragraphs: [
+    'I’m in the final year of a B.Tech in Computer Science and Engineering at Pimpri Chinchwad College of Engineering, Pune, graduating in 2027. My work centres on artificial intelligence — particularly language-model applications, retrieval systems and machine learning that can explain its own predictions.',
+    'I learn best by building. My projects range from a chatbot that reasons over text and images with the Google Gemini API, to a knowledge base that ingests PDFs and web pages and answers through semantic search, to Power BI dashboards and classical ML models for prediction and risk classification.',
+    'I also enjoy the research side of the work. For MarketAI I wrote an independent, IEEE-format paper: comparing seven classifiers under a leakage-free setup, measuring uncertainty, and using SHAP to explain the results — including where the model should not be trusted.',
+    'Outside coursework I have interned in data science, led content for my college’s OWASP student chapter, and keep picking up new tools as the field moves — Agentic AI is where I’m focusing next.',
+  ],
+  facts: [
+    { v: '5', k: 'Technical projects' },
+    { v: '1', k: 'Independent research paper' },
+    { v: '5', k: 'Certifications' },
+    { v: '7.6', k: 'CGPA / 10' },
+  ],
+}
+
+// ── Projects ─────────────────────────────────────────────────
+export const projects = [
+  {
+    id: 'marketai',
+    flagship: true,
+    title: 'MarketAI',
+    kind: 'Flagship · Machine learning & explainable AI',
+    description:
+      'A decision-support system that estimates a digital-marketing campaign’s conversion probability before launch, explains each prediction, and lets a marketer compare alternative campaign configurations.',
+    problem:
+      'Budgets are committed before any response data exists, yet most conversion models depend on clicks and visits that only appear after a campaign runs. MarketAI asks what can honestly be predicted from pre-launch information alone.',
+    contribution:
+      'Built independently — the full research pipeline (leakage audit, model comparison, evaluation, SHAP) and the working application, plus an IEEE-format research paper.',
+    features: [
+      'Conversion-likelihood prediction from eight pre-launch features (8,000 campaign records)',
+      'Seven classifiers compared — Logistic Regression, Random Forest, XGBoost and others — with bootstrap confidence intervals',
+      'SHAP explanations for each prediction, cross-checked with permutation importance',
+      'What-if simulator and side-by-side comparison of alternative campaign scenarios',
+      'PDF report export of the analysis',
+    ],
+    metrics: [
+      { v: '0.759', k: 'F1 · XGBoost' },
+      { v: '0.657', k: 'ROC-AUC' },
+      { v: '7', k: 'Models compared' },
+    ],
+    stack: ['Python', 'scikit-learn', 'XGBoost', 'imbalanced-learn', 'SHAP', 'pandas', 'FastAPI', 'React'],
+    repo: 'https://github.com/aabhachaudhari/MarketAI',
+    screenshots: [
+      { src: './images/marketai-simulator.webp', alt: 'MarketAI campaign simulator: budget slider, original versus updated prediction, and a chart of conversion probability against budget', caption: 'What-if simulator' },
+      { src: './images/marketai-compare.webp', alt: 'MarketAI compare campaigns table listing three scenarios with budget, objective, channel and conversion estimate', caption: 'Scenario comparison' },
+      { src: './images/marketai-insights.webp', alt: 'MarketAI campaign insights page with a budget split donut chart', caption: 'Campaign insights' },
+      { src: './images/marketai-home.webp', alt: 'MarketAI landing page with an Analyse My Campaign button', caption: 'Application home' },
+    ],
+  },
+  {
+    id: 'knowledge-base',
+    title: 'Dynamic Knowledge Base Chatbot',
+    kind: 'Retrieval · Semantic search',
+    description:
+      'A question-answering system over a knowledge base that keeps growing. It ingests PDFs, text files and web pages, and answers with the best-matching passage, its source and a confidence score.',
+    problem:
+      'Information spread across documents and web pages is hard to search by keyword, and a static index goes stale as new material arrives.',
+    contribution:
+      'Designed and built the ingestion, chunking, embedding, vector-search and scheduled-update pipeline, and wrote its evaluation notes.',
+    features: [
+      'Document ingestion from PDFs, text files and URLs, with page caching and Wikipedia-specific cleaning',
+      'Overlapping chunks embedded with all-MiniLM-L6-v2 and searched in a FAISS cosine-similarity index',
+      'Answers carry source references and relevance scores',
+      'Says “I don’t know (not in my sources)” below a 0.45 similarity threshold instead of guessing',
+      'Scheduler rebuilds the index every 24 hours to include new material',
+    ],
+    note: 'Answered all 16 questions in my own test set, including out-of-scope rejections.',
+    stack: ['Python', 'FAISS', 'Sentence Transformers', 'BeautifulSoup', 'pypdf'],
+    repo: 'https://github.com/aabhachaudhari/dynamic-rag-chatbot-knowledge-base',
+    terminal: {
+      file: 'chatbot.py',
+      lines: [
+        { who: 'you', text: 'What is Docker?' },
+        { who: 'bot', text: 'Docker is a set of products that uses OS-level virtualization to deliver software in packages called containers…' },
+        { who: 'meta', text: 'source: en.wikipedia.org · confidence 0.78' },
+        { who: 'you', text: 'What is the capital of France?' },
+        { who: 'bot', text: 'I don’t know (not in my sources).' },
+      ],
+    },
+  },
+  {
+    id: 'multimodal',
+    title: 'Multimodal AI Chatbot',
+    kind: 'Generative AI · Text + image',
+    description:
+      'A conversational assistant on the Google Gemini API that answers questions about both text and uploaded images.',
+    problem:
+      'Many everyday questions involve a picture as well as words; a text-only chatbot can’t help with them.',
+    contribution:
+      'Built the chatbot end to end: Gemini integration, image handling and validation, conversation memory and the command-line interface.',
+    features: [
+      'Image upload with format validation (.jpg, .png, .webp) and image-based question answering',
+      'Session-based conversation history for contextual follow-up questions',
+      'Commands to analyse an image, clear history or exit',
+      'API key kept in environment variables; Gemini calls and image utilities in separate modules',
+    ],
+    stack: ['Python', 'Google Gemini API', 'Pillow', 'python-dotenv'],
+    repo: 'https://github.com/aabhachaudhari/multimodal-chatbot-text-image',
+    terminal: {
+      file: 'app.py',
+      lines: [
+        { who: 'you', text: 'hello' },
+        { who: 'bot', text: 'Hello! How can I help you today?' },
+        { who: 'you', text: '/image photo.jpg  What do you see?' },
+        { who: 'meta', text: 'Gemini is looking at your image…' },
+        { who: 'you', text: '/clear' },
+        { who: 'meta', text: 'Chat history cleared!' },
+      ],
+    },
+  },
+  {
+    id: 'sneaker',
+    title: 'Sneaker Sales Dashboard',
+    kind: 'Business Intelligence · Power BI',
+    description:
+      'An interactive Power BI dashboard for exploring sneaker sales by category, gender, brand, payment mode and product type.',
+    problem:
+      'Sales data in a flat table makes it hard to see which categories, brands and payment modes drive revenue.',
+    contribution:
+      'Prepared the data and designed the dashboard layout, visuals, KPI cards and slicers. Built on sample data created for practice.',
+    features: [
+      'Sales by category and gender — Casual, Streetwear, Limited Edition, Sportswear',
+      'Payment-mode breakdown — Wallet, Card, UPI, Cash on Delivery',
+      'Brand and product-type slicers that filter every visual',
+      'KPI cards for total revenue, quantity sold and top brand',
+    ],
+    stack: ['Power BI', 'Data cleaning', 'Dashboard design'],
+    repo: 'https://github.com/aabhachaudhari/Sneaker_sales_dashboard',
+    image: { src: './images/sneaker-dashboard.webp', alt: 'Power BI dashboard titled Sneakers by Sale with a category-by-gender chart, payment mode donut chart, KPI cards and brand slicers', caption: 'Dashboard built on sample data created for practice.' },
+  },
+  {
+    id: 'healthcare',
+    title: 'Smart Healthcare Expense & Risk Prediction',
+    kind: 'Machine learning · Regression & classification',
+    description:
+      'Models that predict healthcare expenses and classify risk from patient attributes, with unsupervised analysis to explore the data.',
+    problem:
+      'Estimating likely medical costs and flagging higher-risk cases helps with planning, but the drivers are spread across many attributes.',
+    contribution:
+      'Developed the regression and classification models, compared classifiers and ran the clustering and PCA analysis.',
+    features: [
+      'Expense regression with ElasticNet on 1,338 records',
+      'Several classifiers compared for risk classification',
+      'K-Means clustering and PCA for exploratory analysis',
+    ],
+    metrics: [
+      { v: '1,338', k: 'Records' },
+      { v: '0.5611', k: 'R² · ElasticNet' },
+      { v: '89.58%', k: 'Accuracy · Random Forest' },
+    ],
+    stack: ['Python', 'pandas', 'scikit-learn', 'PCA', 'K-Means'],
+  },
 ]
 
-// ── MarketAI: the centrepiece ────────────────────────────────
-export const marketai = {
-  title: 'MarketAI',
-  subtitle: 'Explainable decision support for digital-marketing campaigns',
-  summary:
-    'A decision-support system that estimates a campaign’s conversion probability from information available before launch, explains each prediction, and lets a marketer compare alternative campaign configurations before spending the budget. I built the research pipeline and the working application independently.',
-  repo: 'https://github.com/aabhachaudhari/MarketAI',
-  paper: 'https://github.com/aabhachaudhari/MarketAI/tree/main/research',
-  notebook: 'https://github.com/aabhachaudhari/MarketAI/tree/main/notebooks',
-  stack: ['Python', 'scikit-learn', 'XGBoost', 'imbalanced-learn', 'SHAP', 'pandas', 'FastAPI', 'React'],
-  facts: [
-    { k: 'Records', v: '8,000' },
-    { k: 'Pre-launch features', v: '8 of 20' },
-    { k: 'Classifiers compared', v: '7' },
-    { k: 'Held-out test set', v: '1,600' },
-  ],
-  app: [
-    { t: 'Campaign analysis', d: 'Enter a customer profile and a planned campaign — channel, campaign type, budget — and get a conversion estimate.' },
-    { t: 'What-if simulator', d: 'Change budget, objective, channel or customer history and see the updated estimate side by side with the original.' },
-    { t: 'Explanations & risk check', d: 'See which inputs pushed the prediction up or down, plus a check for configuration risks.' },
-    { t: 'Scenario comparison & report', d: 'Compare saved campaign scenarios in one table and export a PDF summary of the analysis.' },
-  ],
-  screenshots: [
-    { src: './images/marketai-simulator.webp', alt: 'MarketAI campaign simulator: budget slider, original versus updated prediction, and a chart of conversion probability against budget', caption: 'Campaign simulator — what-if analysis on budget, objective and channel' },
-    { src: './images/marketai-compare.webp', alt: 'MarketAI compare campaigns table listing three scenarios with budget, objective, channel and conversion estimate', caption: 'Scenario comparison and PDF report export' },
-    { src: './images/marketai-home.webp', alt: 'MarketAI landing page with an Analyse My Campaign button', caption: 'Application home' },
-    { src: './images/marketai-insights.webp', alt: 'MarketAI campaign insights page with a budget split donut chart', caption: 'Campaign insights' },
-  ],
-}
-
-// ── Research section (from the IEEE-format paper) ────────────
+// ── Research & technical publications (IEEE-format paper) ───
 export const research = {
   title: 'MarketAI: An Explainable Machine Learning Framework for Digital Marketing Campaign Conversion Prediction and What-If Analysis',
   status: 'Independent research · IEEE-format paper · sole author · not yet published',
+  paper: 'https://github.com/aabhachaudhari/MarketAI/tree/main/research',
+  notebook: 'https://github.com/aabhachaudhari/MarketAI/tree/main/notebooks',
+  summary:
+    'The paper builds a leakage-free framework for predicting campaign conversion from information available before launch. It compares seven classifiers on 8,000 records under a fixed protocol, reports uncertainty and calibration, explains predictions with SHAP, and uses the deployed model for what-if comparison of campaign options — while stating plainly how much, and how little, pre-launch data can predict.',
+  contributions: [
+    'A pre-launch formulation of conversion prediction, with an explicit leakage audit of every feature',
+    'A controlled comparison of seven classifiers with bootstrap intervals, paired tests and a ten-seed robustness check',
+    'SHAP explanations computed through the full PCA pipeline and cross-validated with permutation importance',
+    'A what-if analysis framework for comparing campaign configurations, with its limits stated',
+    'An honest negative result: a transfer test on a second dataset that did not generalise',
+  ],
   problem:
     'Marketing budgets are committed before any response data exists, yet most published conversion models rely on clicks, site visits and other engagement signals that only appear after a campaign runs. A model that quietly uses them overstates what can be known at the planning stage — target leakage.',
   question:
@@ -132,88 +264,16 @@ export const research = {
   ],
 }
 
-// ── Other projects ───────────────────────────────────────────
-export const projects = [
-  {
-    title: 'Dynamic Knowledge Base Chatbot',
-    kind: 'Retrieval · Semantic search',
-    summary:
-      'A retrieval-based question-answering system over a knowledge base that grows over time. It ingests PDFs, text files and web pages, and answers with the best-matching passage, its source and a confidence score.',
-    points: [
-      'Splits documents into overlapping chunks and embeds them with all-MiniLM-L6-v2 (384-dimensional vectors).',
-      'Stores vectors in a FAISS inner-product index for cosine-similarity search; returns the top matches with sources and scores.',
-      'Refuses to answer below a 0.45 similarity threshold — “I don’t know (not in my sources)” — instead of guessing.',
-      'URL loader caches fetched pages and cleans Wikipedia content; a scheduler rebuilds the index every 24 hours.',
-    ],
-    metric: 'Answered all 16 questions in my own test set, including out-of-scope rejections',
-    stack: ['Python', 'FAISS', 'Sentence Transformers', 'BeautifulSoup', 'pypdf'],
-    repo: 'https://github.com/aabhachaudhari/dynamic-rag-chatbot-knowledge-base',
-    terminal: [
-      { who: 'you', text: 'What is Docker?' },
-      { who: 'bot', text: 'Docker is a set of products that uses OS-level virtualization to deliver software in packages called containers…' },
-      { who: 'meta', text: 'source: en.wikipedia.org · confidence 0.78' },
-      { who: 'you', text: 'What is the capital of France?' },
-      { who: 'bot', text: 'I don’t know (not in my sources).' },
-    ],
-  },
-  {
-    title: 'Multimodal AI Chatbot',
-    kind: 'LLM application · Text + image',
-    summary:
-      'A command-line conversational assistant built on the Google Gemini API that answers questions about both text and uploaded images.',
-    points: [
-      'Image upload with format validation (.jpg, .png, .webp) and image-based question answering.',
-      'Session-based conversation history for contextual follow-ups, with commands to analyse an image, clear history or exit.',
-      'API key handled through environment variables; Gemini calls and image handling separated into utility modules.',
-    ],
-    stack: ['Python', 'Google Gemini API', 'Pillow', 'python-dotenv'],
-    repo: 'https://github.com/aabhachaudhari/multimodal-chatbot-text-image',
-    terminal: [
-      { who: 'you', text: 'hello' },
-      { who: 'bot', text: 'Hello! How can I help you today?' },
-      { who: 'you', text: '/image photo.jpg  What do you see?' },
-      { who: 'meta', text: 'Gemini is looking at your image…' },
-      { who: 'you', text: '/clear' },
-      { who: 'meta', text: 'Chat history cleared!' },
-    ],
-  },
-  {
-    title: 'Sneaker Sales Dashboard',
-    kind: 'Business Intelligence · Power BI',
-    summary:
-      'An interactive Power BI dashboard for exploring sneaker sales by category, gender, brand, payment mode and product type. Built on sample data created for practice.',
-    points: [
-      'Sales by category and gender (Casual, Streetwear, Limited Edition, Sportswear) and by payment mode (Wallet, Card, UPI, Cash on Delivery).',
-      'Brand and product-type slicers to filter every visual.',
-      'KPI cards for total revenue, quantity sold and top brand.',
-    ],
-    stack: ['Power BI', 'Data cleaning', 'Dashboard design'],
-    repo: 'https://github.com/aabhachaudhari/Sneaker_sales_dashboard',
-    image: { src: './images/sneaker-dashboard.webp', alt: 'Power BI dashboard titled Sneakers by Sale with a category-by-gender chart, payment mode donut chart, KPI cards and brand slicers' },
-  },
-  {
-    title: 'Smart Healthcare Expense & Risk Prediction',
-    kind: 'Machine learning · Regression & classification',
-    summary:
-      'Healthcare expense prediction and risk classification on 1,338 records, with unsupervised analysis to explore the data.',
-    points: [
-      'Expense regression with ElasticNet — R² of 0.5611.',
-      'Compared several classifiers for risk; Random Forest reached 89.58% accuracy.',
-      'K-Means clustering and PCA for exploratory analysis.',
-    ],
-    stack: ['Python', 'pandas', 'scikit-learn', 'PCA', 'K-Means'],
-  },
-]
-
-// ── Skills (resume only) ─────────────────────────────────────
+// ── Skills: from the résumé and the project repositories ─────
 export const skills = [
-  { group: 'Programming Languages', items: ['Python', 'SQL'] },
-  { group: 'AI & Large Language Models', items: ['Generative AI', 'LLMs', 'Prompt Engineering', 'Google Gemini API', 'Conversational AI', 'Multimodal AI', 'NLP fundamentals'] },
-  { group: 'Retrieval & Vector Search', items: ['RAG', 'FAISS', 'Sentence Transformers', 'Text embeddings', 'Semantic search', 'Document chunking'] },
-  { group: 'Machine Learning', items: ['scikit-learn', 'XGBoost', 'Random Forest', 'Regression', 'Classification', 'Clustering', 'Model evaluation', 'SHAP'] },
-  { group: 'Data Analysis & BI', items: ['pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Exploratory data analysis', 'Power BI'] },
-  { group: 'Developer Tools', items: ['Git', 'GitHub', 'VS Code', 'Google Colab'] },
-  { group: 'Foundational knowledge', items: ['AWS', 'Microsoft Azure', 'Docker', 'Containerization'], muted: true },
+  { group: 'Programming Languages', icon: 'code', items: ['Python', 'SQL'] },
+  { group: 'AI & Machine Learning', icon: 'brain', items: ['Regression', 'Classification', 'Clustering', 'Random Forest', 'XGBoost', 'Model evaluation', 'Explainable AI (SHAP)', 'NLP fundamentals'] },
+  { group: 'Generative AI & LLMs', icon: 'sparkles', items: ['Large Language Models', 'Google Gemini API', 'Prompt engineering', 'Conversational AI', 'Multimodal AI', 'RAG', 'Text embeddings', 'Semantic search', 'Document chunking'] },
+  { group: 'Frameworks & Libraries', icon: 'layers', items: ['scikit-learn', 'XGBoost', 'SHAP', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Sentence Transformers', 'imbalanced-learn', 'FastAPI', 'React'] },
+  { group: 'Databases & Vector Search', icon: 'database', items: ['SQL', 'FAISS vector index'] },
+  { group: 'Developer Tools', icon: 'wrench', items: ['Git', 'GitHub', 'VS Code', 'Google Colab'] },
+  { group: 'Data Analytics & BI', icon: 'chart', items: ['Power BI', 'Exploratory data analysis', 'Data cleaning', 'Data visualisation'] },
+  { group: 'Foundational knowledge', icon: 'cloud', items: ['AWS', 'Microsoft Azure', 'Docker', 'Containerization'], muted: true },
 ]
 
 // ── Experience vs. involvement (kept separate on purpose) ────
@@ -264,4 +324,9 @@ export const certifications = [
   { name: 'Data Science', by: 'NPTEL', year: '2024' },
   { name: 'Basics of Python', by: 'Coding Ninjas Studio', year: '2024' },
   { name: 'Machine Learning A–Z', by: 'Udemy', year: '43 hours' },
+]
+
+export const achievements = [
+  { t: 'Independent research paper', d: 'Completed an IEEE-format paper on MarketAI as sole author (not yet published).', href: '#research' },
+  { t: 'Content Head, OWASP Student Chapter', d: 'Led technical content for the chapter at PCCOE, 2024–2025.', href: '#involvement' },
 ]
