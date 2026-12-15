@@ -11,21 +11,21 @@ export const profile = {
   github: 'https://github.com/aabhachaudhari',
   linkedin: 'https://www.linkedin.com/in/aabha-chaudhari/',
   resume: './Aabha_Chaudhari_Resume.pdf',
-  headline: 'Aspiring AI engineer who builds practical, working software.',
+  headline: 'Aspiring Agentic AI engineer, building with large language models.',
   intro:
-    'Final-year Computer Science Engineering student at PCCOE, Pune. I build tools that turn data into useful answers, and I’m looking for entry-level roles and internships.',
+    'Final-year Computer Science Engineering student at PCCOE, Pune. I build LLM-powered tools — retrieval chatbots and multimodal assistants — and I’m looking for entry-level roles and internships in Agentic AI.',
 }
 
 // Short highlights shown beside the name on the home screen
 export const highlights = [
   { k: 'Education', v: 'B.Tech CSE, PCCOE Pune', sub: 'Class of 2027' },
-  { k: 'Focus', v: 'AI and software development' },
-  { k: 'Featured work', v: 'MarketAI and other projects', href: '#projects' },
-  { k: 'Open to', v: 'Entry-level roles and internships' },
+  { k: 'Focus', v: 'Agentic AI and LLM applications' },
+  { k: 'Featured work', v: 'Retrieval and multimodal chatbots', href: '#projects' },
+  { k: 'Open to', v: 'Agentic AI roles and internships' },
 ]
 
 export const about =
-  'I’m studying Computer Science and Engineering at Pimpri Chinchwad College of Engineering, Pune, and graduate in 2027. I learn by building — most of what I know comes from projects I started myself. Outside class, I’ve interned in data science and led content for my college’s OWASP student chapter.'
+  'I’m studying Computer Science and Engineering at Pimpri Chinchwad College of Engineering, Pune, and graduate in 2027. My goal is to build AI agents — software that can reason, use tools and complete tasks on its own. I learn by building, and my projects so far cover the groundwork: retrieval, language models and machine learning. Outside class, I’ve interned in data science and led content for my college’s OWASP student chapter.'
 
 export const education = {
   degree: 'B.Tech, Computer Science and Engineering',
@@ -36,8 +36,8 @@ export const education = {
 
 export const skills = [
   { group: 'Languages', items: ['Python', 'SQL'] },
+  { group: 'LLMs & Generative AI', items: ['Google Gemini API', 'Prompt engineering', 'RAG', 'Embeddings', 'FAISS', 'Sentence Transformers', 'Conversational AI', 'Multimodal AI'] },
   { group: 'Machine learning', items: ['scikit-learn', 'XGBoost', 'Random Forest', 'Regression', 'Classification', 'Clustering', 'SHAP'] },
-  { group: 'Generative AI', items: ['Google Gemini API', 'Prompt engineering', 'RAG', 'Embeddings', 'FAISS', 'Sentence Transformers'] },
   { group: 'Data & BI', items: ['pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Power BI'] },
   { group: 'Web', items: ['FastAPI', 'React'] },
   { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Google Colab'] },
@@ -45,12 +45,6 @@ export const skills = [
 ]
 
 export const projects = [
-  {
-    title: 'MarketAI',
-    text: 'A web app that predicts how likely a digital marketing campaign is to convert before it launches, and shows what drives each prediction. I built it on my own — comparing seven models and adding a simulator to compare campaign options.',
-    tech: ['Python', 'scikit-learn', 'XGBoost', 'SHAP', 'FastAPI', 'React'],
-    repo: 'https://github.com/aabhachaudhari/MarketAI',
-  },
   {
     title: 'Knowledge Base Chatbot',
     text: 'Answers questions from a growing collection of PDFs, text files and web pages, and cites the source of each answer. It says “I don’t know” when the material doesn’t cover a question, and refreshes itself every 24 hours.',
@@ -62,6 +56,12 @@ export const projects = [
     text: 'A command-line assistant that answers questions about both text and images using the Google Gemini API. It remembers the conversation, so follow-up questions work naturally.',
     tech: ['Python', 'Gemini API', 'Pillow'],
     repo: 'https://github.com/aabhachaudhari/multimodal-chatbot-text-image',
+  },
+  {
+    title: 'MarketAI',
+    text: 'A web app that predicts how likely a digital marketing campaign is to convert before it launches, and shows what drives each prediction. I built it on my own — comparing seven models and adding a simulator to compare campaign options.',
+    tech: ['Python', 'scikit-learn', 'XGBoost', 'SHAP', 'FastAPI', 'React'],
+    repo: 'https://github.com/aabhachaudhari/MarketAI',
   },
   {
     title: 'Healthcare Expense & Disease Prediction',
@@ -103,13 +103,13 @@ export const involvement = [
 ]
 
 export const certifications = [
-  { name: 'Cloud Computing', by: 'NPTEL, IIT Kharagpur', year: '', award: 'NPTEL Elite + Silver Medal' },
   { name: 'Machine Learning', by: 'NPTEL', year: '2025' },
   { name: 'Power BI', by: 'Infosys Springboard', year: '2025' },
   { name: 'Data Science', by: 'NPTEL', year: '2024' },
   { name: 'Basics of Python', by: 'Coding Ninjas Studio', year: '2024' },
   { name: 'Python', by: '', year: '' },
   { name: 'Machine Learning A–Z', by: 'Udemy', year: '' },
+  { name: 'Cloud Computing', by: 'NPTEL, IIT Kharagpur · NPTEL Elite + Silver Medal', year: '' },
 ]
 
 // Research card — set show to true to display it on the site.
