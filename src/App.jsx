@@ -1,8 +1,8 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import { About, Education, Skills } from './components/About'
+import { AboutEducation, Skills } from './components/About'
 import Projects from './components/Projects'
-import { Experience, Involvement, Certifications, Contact, Footer } from './components/Sections'
+import { Experience, Involvement, Research, Certifications, Contact, Footer } from './components/Sections'
 
 export default function App() {
   return (
@@ -10,12 +10,12 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <About />
-        <Education />
+        <AboutEducation />
         <Skills />
         <Projects />
         <Experience />
         <Involvement />
+        <Research />
         <Certifications />
         <Contact />
       </main>
