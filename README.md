@@ -1,8 +1,6 @@
 # Aabha Chaudhari — Portfolio
 
-Personal portfolio of **Aabha Chaudhari**, Computer Science Engineering student at Pimpri Chinchwad College of Engineering, Pune (Class of 2027), focused on LLM applications, retrieval systems and explainable machine learning.
-
-The site features **MarketAI**, an independent research project and application for predicting digital-marketing campaign conversion from pre-launch information, explained with SHAP.
+Personal portfolio of **Aabha Chaudhari**, Computer Science Engineering student at Pimpri Chinchwad College of Engineering, Pune (Class of 2027).
 
 ## Stack
 
@@ -40,17 +38,15 @@ src/
 ├── data/content.js        all site content
 ├── components/
 │   ├── Nav.jsx            top navigation, theme toggle
-│   ├── Hero.jsx           name, headline, pipeline figure
-│   ├── About.jsx
-│   ├── MarketAI.jsx       featured project + app screenshots
-│   ├── Research.jsx       research paper section and figures
-│   ├── Projects.jsx       other projects
-│   ├── Sections.jsx       skills, experience, education, contact, footer
+│   ├── Hero.jsx           name, headline, buttons
+│   ├── About.jsx          about, education, skills
+│   ├── Projects.jsx
+│   ├── Sections.jsx       experience, involvement, certifications, contact, footer
 │   └── ui.jsx             shared building blocks
 ├── App.jsx
 ├── main.jsx
 └── index.css
-public/                    résumé, images, favicon, social preview
+public/                    résumé, favicon, social preview
 ```
 
 ## Deployment
