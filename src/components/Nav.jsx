@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, Moon, Sun } from 'lucide-react'
+import { research } from '../data/content'
 
 export const sections = [
   ['Home', 'top'],
@@ -9,6 +10,7 @@ export const sections = [
   ['Projects', 'projects'],
   ['Experience', 'experience'],
   ['Involvement', 'involvement'],
+  ...(research.show ? [['Research', 'research']] : []),
   ['Certifications', 'certifications'],
   ['Contact', 'contact'],
 ]

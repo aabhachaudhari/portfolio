@@ -22,18 +22,24 @@ export function Reveal({ as: Tag = 'div', className = '', delay = 0, children, .
   )
 }
 
-export function Section({ id, num, title, children, className = '' }) {
+export function Section({ id, num, title, children, className = '', bare = false }) {
+  const head = (
+    <Reveal className="mb-8 flex items-baseline gap-4">
+      <span className="font-mono text-xs text-accent">{num}</span>
+      <h2 id={`${id}-title`} className="font-serif text-[1.9rem] sm:text-[2.1rem] font-light tracking-tight text-ink">{title}</h2>
+    </Reveal>
+  )
+  if (bare) return <div id={id} aria-labelledby={`${id}-title`} className={className}>{head}{children}</div>
   return (
-    <section id={id} className={`mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28 border-t border-rule ${className}`} aria-labelledby={`${id}-title`}>
-      <div className="grid gap-8 md:grid-cols-12">
-        <Reveal className="md:col-span-3">
-          <span className="font-mono text-xs text-accent">{num}</span>
-          <h2 id={`${id}-title`} className="mt-2 font-serif text-3xl sm:text-4xl font-light tracking-tight text-ink">{title}</h2>
-        </Reveal>
-        <div className="md:col-span-9 md:pt-7">{children}</div>
-      </div>
+    <section id={id} className={`mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-16 border-t border-rule ${className}`} aria-labelledby={`${id}-title`}>
+      {head}
+      {children}
     </section>
   )
+}
+
+export function Band({ children, className = '' }) {
+  return <section className={`mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-16 border-t border-rule ${className}`}>{children}</section>
 }
 
 export function Tag({ children, strong = false }) {
