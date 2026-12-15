@@ -64,9 +64,10 @@ export const projects = [
     repo: 'https://github.com/aabhachaudhari/multimodal-chatbot-text-image',
   },
   {
-    title: 'Healthcare Expense & Risk Prediction',
-    text: 'Predicts medical expenses and classifies patient risk from 1,338 records. The risk classifier reached 89.58% accuracy.',
+    title: 'Healthcare Expense & Disease Prediction',
+    text: 'Estimates medical expenses, classifies patient health risk and groups patients into risk segments, using 1,338 patient records. The risk classifier reached 89.58% accuracy.',
     tech: ['Python', 'pandas', 'scikit-learn'],
+    repo: 'https://github.com/aabhachaudhari/smart-healthcare-expense-disease-prediction-system_ml',
   },
 ]
 
