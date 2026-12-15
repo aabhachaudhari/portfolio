@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy, Check, Mail, Download, Briefcase, ShieldCheck, Megaphone, HeartHandshake, BadgeCheck, ArrowUpRight, FileText, Medal } from 'lucide-react'
+import { Copy, Check, Mail, Download, Briefcase, ShieldCheck, Megaphone, HeartHandshake, BadgeCheck, ArrowUpRight, FileText } from 'lucide-react'
 import { experience, involvement, certifications, research, profile } from '../data/content'
 import { Section, Reveal, GithubIcon, LinkedinIcon } from './ui'
 
@@ -70,21 +70,13 @@ export function Certifications() {
             as="li"
             key={c.name + c.by}
             delay={(i % 2) * 60}
-            className={`flex items-center gap-4 rounded-xl border px-5 py-4 ${c.award ? 'border-accent/50 bg-accent-soft/30' : 'border-rule bg-card'}`}
+            className="flex items-center gap-4 rounded-xl border border-rule bg-card px-5 py-4"
           >
-            {c.award
-              ? <Medal size={20} className="text-accent shrink-0" aria-hidden />
-              : <BadgeCheck size={20} className="text-accent shrink-0" aria-hidden />}
+            <BadgeCheck size={20} className="text-accent shrink-0" aria-hidden />
             <div className="flex-1 min-w-0">
               <div className="text-ink">{c.name}</div>
               {c.by && <div className="text-sm text-ink-3">{c.by}</div>}
-              {c.award && (
-                <span className="sm:hidden mt-2 inline-block rounded-full border border-accent/50 px-2.5 py-1 text-[11px] text-accent">{c.award}</span>
-              )}
             </div>
-            {c.award && (
-              <span className="hidden sm:inline-block shrink-0 rounded-full border border-accent/50 px-2.5 py-1 text-[11px] text-accent">{c.award}</span>
-            )}
             {c.year && <span className="font-mono text-xs text-ink-3">{c.year}</span>}
           </Reveal>
         ))}
@@ -113,7 +105,7 @@ export function Contact() {
         <Reveal>
           <span className="font-mono text-xs text-[#5fc2b4]">{research.show ? '09' : '08'}</span>
           <h2 id="contact-title" className="mt-2 font-serif font-light text-4xl sm:text-5xl tracking-tight">Get in touch.</h2>
-          <p className="mt-4 max-w-md text-white/60 leading-relaxed">Open to entry-level roles and internships. Email is the quickest way to reach me.</p>
+          <p className="mt-4 max-w-md text-white/60 leading-relaxed">Open to entry-level roles and internships in Agentic AI. Email is the quickest way to reach me.</p>
         </Reveal>
 
         <Reveal delay={120}>
