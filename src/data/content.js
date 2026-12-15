@@ -16,6 +16,14 @@ export const profile = {
     'Final-year Computer Science Engineering student at PCCOE, Pune. I build tools that turn data into useful answers, and I’m looking for entry-level roles and internships.',
 }
 
+// Short highlights shown beside the name on the home screen
+export const highlights = [
+  { k: 'Education', v: 'B.Tech CSE, PCCOE Pune', sub: 'Class of 2027' },
+  { k: 'Focus', v: 'AI and software development' },
+  { k: 'Featured work', v: 'MarketAI and other projects', href: '#projects' },
+  { k: 'Open to', v: 'Entry-level roles and internships' },
+]
+
 export const about =
   'I’m studying Computer Science and Engineering at Pimpri Chinchwad College of Engineering, Pune, and graduate in 2027. I learn by building — most of what I know comes from projects I started myself. Outside class, I’ve interned in data science and led content for my college’s OWASP student chapter.'
 
@@ -40,25 +48,25 @@ export const projects = [
   {
     title: 'MarketAI',
     text: 'A web app that predicts how likely a digital marketing campaign is to convert before it launches, and shows what drives each prediction. I built it on my own — comparing seven models and adding a simulator to compare campaign options.',
-    tech: 'Python · scikit-learn · XGBoost · SHAP · FastAPI · React',
+    tech: ['Python', 'scikit-learn', 'XGBoost', 'SHAP', 'FastAPI', 'React'],
     repo: 'https://github.com/aabhachaudhari/MarketAI',
   },
   {
     title: 'Knowledge Base Chatbot',
     text: 'Answers questions from a growing collection of PDFs, text files and web pages, and cites the source of each answer. It says “I don’t know” when the material doesn’t cover a question, and refreshes itself every 24 hours.',
-    tech: 'Python · FAISS · Sentence Transformers',
+    tech: ['Python', 'FAISS', 'Sentence Transformers'],
     repo: 'https://github.com/aabhachaudhari/dynamic-rag-chatbot-knowledge-base',
   },
   {
     title: 'Multimodal Chatbot',
     text: 'A command-line assistant that answers questions about both text and images using the Google Gemini API. It remembers the conversation, so follow-up questions work naturally.',
-    tech: 'Python · Gemini API · Pillow',
+    tech: ['Python', 'Gemini API', 'Pillow'],
     repo: 'https://github.com/aabhachaudhari/multimodal-chatbot-text-image',
   },
   {
     title: 'Healthcare Expense & Risk Prediction',
     text: 'Predicts medical expenses and classifies patient risk from 1,338 records. The risk classifier reached 89.58% accuracy.',
-    tech: 'Python · pandas · scikit-learn',
+    tech: ['Python', 'pandas', 'scikit-learn'],
   },
 ]
 
@@ -100,3 +108,11 @@ export const certifications = [
   { name: 'Basics of Python', by: 'Coding Ninjas Studio', year: '2024' },
   { name: 'Machine Learning A–Z', by: 'Udemy', year: '' },
 ]
+
+// Research card — set show to true to display it on the site.
+export const research = {
+  show: false,
+  title: 'Predicting digital marketing campaign conversion',
+  text: 'Independent research on predicting whether a campaign will convert before it launches, using machine learning and explaining what drives each prediction.',
+  link: 'https://github.com/aabhachaudhari/MarketAI/tree/main/research',
+}
