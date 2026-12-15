@@ -64,7 +64,7 @@ export function Research() {
 export function Certifications() {
   return (
     <Section id="certifications" num={research.show ? '08' : '07'} title="Certifications">
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-4 md:grid-cols-3">
         {certifications.map((c, i) => (
           <Reveal
             as="li"

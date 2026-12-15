@@ -5,7 +5,7 @@ import { Section, Reveal, Tag, GithubIcon } from './ui'
 export default function Projects() {
   return (
     <Section id="projects" num="04" title="Projects">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className={`grid gap-5 ${projects.length > 1 ? 'md:grid-cols-2' : ''}`}>
         {projects.map((p, i) => (
           <Reveal as="article" key={p.title} delay={(i % 2) * 80} className="group flex flex-col rounded-2xl border border-rule bg-card p-6 sm:p-7 transition-colors hover:border-accent/40">
             <div className="flex items-start justify-between gap-4">
