@@ -9,7 +9,6 @@ export const sections = [
   ['Projects', 'projects'],
   ['Experience', 'experience'],
   ['Involvement', 'involvement'],
-  ['Research', 'research'],
   ['Certifications', 'certifications'],
   ['Contact', 'contact'],
 ]
@@ -48,9 +47,9 @@ export default function Nav() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 bg-card px-3 py-2 rounded">Skip to content</a>
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between gap-6" aria-label="Main">
         <a href="#top" className="font-serif text-lg tracking-tight text-ink shrink-0" aria-label="Aabha Chaudhari — back to top">
-          Aabha Chaudhari<span className="text-accent">.</span>
+          Aabha<span className="text-accent">.</span>
         </a>
-        <div className="hidden xl:flex items-center gap-5">
+        <div className="hidden lg:flex items-center gap-5">
           {sections.slice(1).map(([l, id]) => (
             <a
               key={id}
@@ -64,7 +63,7 @@ export default function Nav() {
           ))}
           <button onClick={toggleTheme} className="p-2 -mr-2 text-ink-3 hover:text-ink" aria-label={themeLabel}><ThemeIcon size={16} /></button>
         </div>
-        <div className="flex xl:hidden items-center gap-1">
+        <div className="flex lg:hidden items-center gap-1">
           <button onClick={toggleTheme} className="p-2 text-ink-2" aria-label={themeLabel}><ThemeIcon size={18} /></button>
           <button onClick={() => setOpen(!open)} className="p-2 -mr-2 text-ink" aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -72,7 +71,7 @@ export default function Nav() {
         </div>
       </nav>
       {open && (
-        <div className="xl:hidden border-t border-rule px-5 sm:px-8 pb-5 pt-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-rule px-5 sm:px-8 pb-5 pt-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="mx-auto max-w-6xl grid sm:grid-cols-2 sm:gap-x-10">
             {sections.map(([l, id], i) => (
               <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className={`flex items-baseline gap-4 py-3 border-b border-rule/60 font-serif text-xl ${active === id ? 'text-accent' : 'text-ink'}`}>

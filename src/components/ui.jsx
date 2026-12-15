@@ -22,21 +22,16 @@ export function Reveal({ as: Tag = 'div', className = '', delay = 0, children, .
   )
 }
 
-export function Section({ id, num, label, title, intro, children, className = '' }) {
+export function Section({ id, num, title, children, className = '' }) {
   return (
-    <section id={id} className={`mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28 ${className}`} aria-labelledby={`${id}-title`}>
-      <Reveal className="grid gap-6 md:grid-cols-12 mb-12 sm:mb-16">
-        <div className="md:col-span-3 font-mono text-xs uppercase tracking-[0.18em] text-ink-3 pt-2">
-          <span className="text-accent">§ {num}</span> &nbsp;{label}
-        </div>
-        <div className="md:col-span-9">
-          <h2 id={`${id}-title`} className="font-serif text-3xl sm:text-[2.6rem] leading-[1.1] tracking-tight font-light text-ink">
-            {title}
-          </h2>
-          {intro && <p className="mt-4 max-w-2xl text-ink-2 leading-relaxed">{intro}</p>}
-        </div>
-      </Reveal>
-      {children}
+    <section id={id} className={`mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28 border-t border-rule ${className}`} aria-labelledby={`${id}-title`}>
+      <div className="grid gap-8 md:grid-cols-12">
+        <Reveal className="md:col-span-3">
+          <span className="font-mono text-xs text-accent">{num}</span>
+          <h2 id={`${id}-title`} className="mt-2 font-serif text-3xl sm:text-4xl font-light tracking-tight text-ink">{title}</h2>
+        </Reveal>
+        <div className="md:col-span-9 md:pt-7">{children}</div>
+      </div>
     </section>
   )
 }
