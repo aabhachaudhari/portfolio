@@ -103,11 +103,10 @@ export const involvement = [
 ]
 
 export const certifications = [
-  { name: 'Machine Learning', by: 'NPTEL', year: '2025' },
+  { name: 'Machine Learning', by: 'NPTEL, IIT Madras · Elite', year: '2025' },
   { name: 'Power BI', by: 'Infosys Springboard', year: '2025' },
-  { name: 'Data Science', by: 'NPTEL', year: '2024' },
+  { name: 'Python for Data Science', by: 'NPTEL, IIT Madras · Elite', year: '2025' },
   { name: 'Basics of Python', by: 'Coding Ninjas Studio', year: '2024' },
-  { name: 'Python', by: '', year: '' },
   { name: 'Machine Learning A–Z', by: 'Udemy', year: '' },
   { name: 'Cloud Computing', by: 'NPTEL, IIT Kharagpur · NPTEL Elite + Silver Medal', year: '' },
 ]
