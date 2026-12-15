@@ -44,11 +44,35 @@ export const skills = [
   { group: 'Familiar with', items: ['AWS', 'Microsoft Azure', 'Docker'], muted: true },
 ]
 
+// Featured projects. status: shown as a small label.
+// Only add a repo link when a public repository exists.
 export const projects = [
   {
+    title: 'FinAssist',
+    subtitle: 'Agentic financial intelligence assistant',
+    icon: 'wallet',
+    status: 'In development',
+    text: 'An AI financial assistant being built to understand natural-language questions, analyse transaction data and give personalised spending insights.',
+    focus: 'Agentic workflows · Tool calling · Financial analysis',
+    tech: ['Python', 'LangGraph', 'Gemini API'],
+  },
+  {
+    title: 'Job Search Assistant',
+    subtitle: 'Agentic AI job search workflow',
+    icon: 'briefcase',
+    status: 'Planned',
+    text: 'A planned assistant to find relevant roles, match job descriptions to a candidate’s profile and simplify applications, with human approval at each step.',
+    focus: 'Job matching · Résumé analysis · Human‑in‑the‑loop',
+    tech: ['Python', 'LangGraph', 'LLMs'],
+  },
+  {
     title: 'MarketAI',
-    text: 'A web app that predicts how likely a digital marketing campaign is to convert before it launches, and shows what drives each prediction. I built it on my own — comparing seven models and adding a simulator to compare campaign options.',
-    tech: ['Python', 'scikit-learn', 'XGBoost', 'SHAP', 'FastAPI', 'React'],
+    subtitle: 'Marketing decision support system',
+    icon: 'chart',
+    status: 'Completed',
+    text: 'An explainable machine learning system that predicts how likely a digital marketing campaign is to convert, with what-if analysis to compare options.',
+    focus: 'Predictive modelling · Explainable AI · What-if analysis',
+    tech: ['Python', 'XGBoost', 'SHAP'],
     repo: 'https://github.com/aabhachaudhari/MarketAI',
   },
 ]
